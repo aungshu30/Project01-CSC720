@@ -1,0 +1,1 @@
+completed_batches=5182, time_sec=11.194, work_rate=462.91 batches/sec
