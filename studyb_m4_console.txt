@@ -1,0 +1,38 @@
+policy,reps,requests,errors,p50_us,p99_us,p99_min,p99_max,resp_p99_us,cpu_us_per_read,cpu_min,cpu_max
+adaptive,3,1159884,0,110.6,200.8,149.3,201.7,209.2,11.19,11.12,11.35
+poll,3,1159884,0,106.9,194.5,153.0,196.6,199.1,33.83,33.53,33.94
+spin115,3,1159884,0,107.7,148.8,147.9,193.6,155.5,33.09,33.05,33.28
+spin135,3,1159884,0,107.8,190.0,148.1,198.9,195.6,33.33,33.10,33.33
+spin145,3,1159884,0,107.6,148.1,146.4,148.6,154.1,33.08,33.08,33.13
+wait,3,1159884,0,110.6,201.2,148.3,981.7,209.9,9.47,9.24,16.84
+
+STUDY B - DOES THE ADAPTIVE CONTROLLER ADAPT, OR FOLLOW NOISE?
+repetitions: [1, 2, 3]
+1. budgets used (us): [0.0, 115.0]   (candidates: 0 and the three calibrated spins)
+2. share of windows with budget > 0:  sparse 16.0%   burst 12.7%
+3. mean budget burst - sparse = -3.87 us, circular-shift test p = 0.001  (1601 shifts)
+4. budget changes per second:  sparse (steady traffic) 32.0   burst 25.6
+5. reasons: allowance exceeded 790, probe hit 787
+6. correlation arrivals vs budget per window: -0.034
+
+compared with wait and the strongest fixed spin (median of reps):
+   adaptive   p99   200.8 us   CPU 11.19 us/read
+   wait       p99   201.2 us   CPU  9.47 us/read
+   spin145    p99   148.1 us   CPU 33.08 us/read
+
+How to read it:
+ - ADAPTS     : p < 0.05 AND budget higher in bursts AND changes cluster at phase changes
+ - WRONG WAY  : p < 0.05 but budget LOWER in bursts
+ - OWN LOOP   : changes per second about the same in sparse and burst, and two reasons alternate
+
+files written to studyb_m4_out:
+   adapt_evidence.txt
+   studyb_budget_zoom.pdf
+   studyb_budget_zoom.png
+   studyb_overtime_rep1.pdf
+   studyb_overtime_rep1.png
+   studyb_overtime_rep2.pdf
+   studyb_overtime_rep2.png
+   studyb_overtime_rep3.pdf
+   studyb_overtime_rep3.png
+   studyb_table.csv
