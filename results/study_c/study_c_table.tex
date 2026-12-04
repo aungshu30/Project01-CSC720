@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering
+\caption{Study C Results Under CPU Contention (Mean $\pm$ SD across 3 Runs)}
+\label{tab:study_c}
+\begin{tabular}{lccccc}
+\hline
+\textbf{Policy} & \textbf{Reqs / Errs} & \textbf{$p_{50}$ ($\mu$s)} & \textbf{$p_{99}$ ($\mu$s)} & \textbf{Mean ($\mu$s)} & \textbf{Compute} \\
+\hline
+Wait Immediately & 239946 / 0 & 229.88 $\pm$ 15.97 & 2728.71 $\pm$ 123.81 & 344.85 $\pm$ 31.76 & 108.1\% $\pm$ 3.2\% \\
+Continuous Poll & 239946 / 0 & 229.29 $\pm$ 1.45 & 6253.23 $\pm$ 102.33 & 530.46 $\pm$ 56.87 & 92.5\% $\pm$ 0.9\% \\
+Fixed Spin & 239946 / 0 & 240.68 $\pm$ 14.75 & 2622.94 $\pm$ 23.01 & 381.82 $\pm$ 14.27 & 104.2\% $\pm$ 2.5\% \\
+Adaptive Policy & 239946 / 0 & 242.07 $\pm$ 11.18 & 2127.07 $\pm$ 1448.61 & 335.90 $\pm$ 94.37 & 89.2\% $\pm$ 25.1\% \\
+\hline
+\end{tabular}
+\end{table}
