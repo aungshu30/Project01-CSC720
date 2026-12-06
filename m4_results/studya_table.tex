@@ -1,0 +1,18 @@
+\begin{tabular}{llrrr}
+\hline
+Load & Policy & p99 ($\mu$s) & CPU ($\mu$s/read) & reads/s \\
+\hline
+light & Wait (1) & 138 & 10.5 & 13285 \\
+light & Continuous check (2) & 135 & 50.4 & 13285 \\
+light & Fixed spin 115us (3) & 136 & 50.2 & 13285 \\
+light & Fixed spin 135us (3) & 136 & 50.3 & 13285 \\
+light & Fixed spin 145us (3) & 136 & 50.4 & 13285 \\
+light & Adaptive (4) & 138 & 11.8 & 13285 \\
+moderate & Wait (1) & 144 & 8.1 & 66892 \\
+moderate & Continuous check (2) & 137 & 14.9 & 66892 \\
+moderate & Fixed spin 115us (3) & 142 & 14.1 & 66892 \\
+moderate & Fixed spin 135us (3) & 142 & 14.1 & 66892 \\
+moderate & Fixed spin 145us (3) & 143 & 14.1 & 66892 \\
+moderate & Adaptive (4) & 144 & 8.2 & 66892 \\
+\hline
+\end{tabular}

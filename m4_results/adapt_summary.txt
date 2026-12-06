@@ -1,0 +1,6 @@
+light: 3 runs, 275 budget changes (92 per run, 136 up / 139 down)
+    allowance exceeded: 139
+    probe hit: 136
+moderate: 3 runs, 129 budget changes (43 per run, 63 up / 66 down)
+    allowance exceeded: 66
+    probe hit: 63
